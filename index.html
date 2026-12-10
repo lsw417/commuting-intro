@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출퇴깅 — 지하철 이번 정거장·하차 알림</title>
+<meta name="description" content="타고 있는 열차가 지금 어느 역인지 알려 주고, 내릴 역이 가까워지면 알림을 보내는 안드로이드 앱">
+<style>
+  :root { --ink:#222; --sub:#6a6a6a; --line:#ededed; --accent:#e00b41; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#fff; line-height:1.65; }
+  main { max-width:880px; margin:0 auto; padding:56px 24px 72px; }
+  .tag { color:var(--accent); font-weight:700; font-size:14px; }
+  h1 { font-size:40px; margin:6px 0 4px; letter-spacing:-.5px; }
+  .lead { font-size:19px; color:var(--sub); margin:0 0 8px; }
+  h2 { font-size:22px; margin:56px 0 16px; padding-top:28px; border-top:1px solid var(--line); }
+  ul.features { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  ul.features li { border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+  ul.features b { display:block; font-size:16px; margin-bottom:4px; }
+  ul.features span { color:var(--sub); font-size:14.5px; }
+  .shots { display:flex; gap:18px; overflow-x:auto; padding-bottom:8px; }
+  .shots figure { margin:0; flex:0 0 250px; }
+  .shots img { width:250px; border:1px solid var(--line); border-radius:20px; display:block; }
+  .shots figcaption { font-size:13.5px; color:var(--sub); margin-top:8px; text-align:center; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:11px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { width:150px; color:var(--sub); font-weight:500; }
+  footer { margin-top:56px; color:var(--sub); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">안드로이드 앱 · 출시 준비 중</div>
+  <h1>출퇴깅</h1>
+  <p class="lead">출퇴근길에 하는 모든 것</p>
+  <p>서울 지하철로 출퇴근하는 사람을 위한 앱입니다. 타고 있는 열차가 지금 어느 역인지 알려 주고, 내릴 역이 가까워지면 알림을 보냅니다. 졸거나 화면을 보고 있어도 내릴 역을 지나치지 않게 돕습니다.</p>
+
+  <h2>주요 기능</h2>
+  <ul class="features">
+    <li><b>이번 정거장 안내</b><span>타고 있는 열차의 현재 역, 내릴 역까지 남은 정거장 수, 도착 예정 시각을 보여 줍니다.</span></li>
+    <li><b>하차 알림</b><span>내릴 역 1~3정거장 전에 미리 알리고, 내릴 역에 들어설 때 진동으로 한 번 더 알립니다.</span></li>
+    <li><b>환승 안내</b><span>환승역에 내리면 다음 노선의 열차를 자동으로 골라 이어서 안내합니다.</span></li>
+    <li><b>열차 선택</b><span>타는 역으로 오는 열차를 자동으로 고르고, 다른 열차로 바꿀 수 있습니다.</span></li>
+    <li><b>상시 알림</b><span>앱을 닫거나 화면을 꺼도 상태바와 알림창에서 현재 역과 남은 시간을 볼 수 있습니다.</span></li>
+    <li><b>출퇴근 경로 저장</b><span>자주 다니는 길을 등록해 두고 한 번 눌러 안내를 시작합니다.</span></li>
+  </ul>
+
+  <h2>화면</h2>
+  <div class="shots">
+    <figure><img src="img/home.png" alt="홈 화면: 등록한 출퇴근 경로"><figcaption>홈: 등록한 경로를 눌러 시작</figcaption></figure>
+    <figure><img src="img/guide.png" alt="안내 화면: 이번 역과 남은 정거장"><figcaption>안내: 이번 역과 남은 정거장</figcaption></figure>
+    <figure style="flex-basis:340px"><img style="width:340px" src="img/notice.png" alt="알림창의 상시 알림"><figcaption>알림: 화면을 꺼도 계속 안내</figcaption></figure>
+  </div>
+
+  <h2>사용하는 공공데이터</h2>
+  <table>
+    <tr><th>데이터</th><td>서울시 지하철 실시간 열차 위치정보 (서울 열린데이터광장, OA-12601)</td></tr>
+    <tr><th>쓰는 방법</th><td>사용자 폰이 직접 호출하지 않습니다. 서버가 노선 단위로 조회해 모든 사용자에게 나눠 줍니다. 사용자가 늘어도 호출 수는 노선 수에만 비례합니다.</td></tr>
+    <tr><th>보정</th><td>데이터가 수신된 시각부터 흐른 시간만큼 열차 위치를 앞당겨 추정하고, 추정한 값은 화면에 "추정 위치"로 구분해 표시합니다.</td></tr>
+  </table>
+
+  <h2>현재 상태</h2>
+  <table>
+    <tr><th>플랫폼</th><td>안드로이드 8 이상</td></tr>
+    <tr><th>단계</th><td>출시 준비 중. 개발자의 실제 출퇴근 경로에서 시험하고 있습니다.</td></tr>
+    <tr><th>다음 계획</th><td>수도권 전 노선 지원, 버스 하차 알림</td></tr>
+  </table>
+
+  <footer>출퇴깅 · 지하철 운행 정보는 서울특별시가 제공하는 공공데이터를 활용하며, 실제 운행과 차이가 있을 수 있습니다.</footer>
+</main>
+</body>
+</html>
